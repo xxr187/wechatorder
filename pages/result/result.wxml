@@ -1,0 +1,47 @@
+<!--pages/result/result.wxml-->
+<view class="container">
+  <view class="result-card {{gameSuccess ? 'success' : 'fail'}}">
+    <view class="result-icon">{{gameSuccess ? '🎉' : '😂'}}</view>
+    <text class="result-title">{{gameSuccess ? '完美还原！' : '画风突变！'}}</text>
+    <text class="result-subtitle">{{gameSuccess ? '词语竟然完整传递了！' : '看看一路上发生了什么'}}</text>
+    
+    <view class="word-section">
+      <view class="word-item">
+        <text class="word-label">原始词语</text>
+        <text class="word-value">{{originalWord}}</text>
+      </view>
+      <view class="arrow">→</view>
+      <view class="word-item">
+        <text class="word-label">最终结果</text>
+        <text class="word-value final">{{finalWord || '???'}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="rounds-section">
+    <text class="section-title">传画历程</text>
+    <view class="rounds-list">
+      <view wx:for="{{displayRounds}}" wx:key="roundNumber" class="round-item {{item.isDraw ? 'draw' : 'guess'}}">
+        <view class="round-header">
+          <text class="round-number">第{{item.roundNumber}}轮</text>
+          <text class="round-type">{{item.typeText}}</text>
+          <text class="round-player">{{item.playerNickname}}</text>
+        </view>
+        <view class="round-content" wx:if="{{item.isDraw && item.content}}">
+          <image class="round-image" src="{{item.content}}" mode="aspectFit"></image>
+        </view>
+        <view class="round-content" wx:if="{{!item.isDraw}}">
+          <text class="round-text">{{item.content || '（未作答）'}}</text>
+        </view>
+        <view class="round-content" wx:if="{{item.isDraw && !item.content}}">
+          <text class="round-text">（未完成）</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="action-buttons">
+    <button class="action-btn secondary" bindtap="handleBackToHome">返回首页</button>
+    <button class="action-btn primary" bindtap="handleRestart">再来一局</button>
+  </view>
+</view>

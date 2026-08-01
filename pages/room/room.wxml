@@ -1,0 +1,51 @@
+<!--pages/room/room.wxml-->
+<view class="container">
+  <view class="room-header">
+    <view class="room-info">
+      <text class="room-id">房间ID: {{roomId}}</text>
+      <text class="room-status {{roomStatus}}">{{roomStatus === 'waiting' ? '等待中' : (roomStatus === 'playing' ? '游戏中' : '已结束')}}</text>
+    </view>
+    <view class="header-actions">
+      <button class="refresh-btn" bindtap="handleRefresh" size="mini">🔄 刷新</button>
+      <button wx:if="{{currentUserId === hostId && roomStatus === 'waiting'}}" class="start-btn" bindtap="handleStartGame" size="mini">开始游戏</button>
+    </view>
+  </view>
+  
+  <view class="players-section">
+    <view class="section-header">
+      <text class="section-title">玩家列表 ({{userList.length}}/{{maxPlayers}})</text>
+      <text class="player-hint" wx:if="{{userList.length < 2}}">等待更多玩家加入...</text>
+    </view>
+    <view wx:if="{{userList.length === 0}}" class="empty-state">
+      <text>暂无玩家</text>
+    </view>
+    <view wx:else>
+      <view wx:for="{{userList}}" wx:key="id" class="player-item">
+        <view class="player-avatar">
+          <text class="avatar-emoji">{{index % 2 === 0 ? '🎨' : '✏️'}}</text>
+        </view>
+        <view class="player-info">
+          <view class="player-name-row">
+            <text class="player-name">{{item.nickname}}</text>
+            <text wx:if="{{item.id === hostId}}" class="host-badge">👑 房主</text>
+            <text wx:if="{{item.id === currentUserId}}" class="you-badge">（你）</text>
+          </view>
+        </view>
+        <view wx:if="{{item.id !== hostId && roomStatus === 'waiting'}}" class="ready-status {{isReady(item.id) ? 'ready' : ''}}">
+          <text>{{isReady(item.id) ? '✓ 已准备' : '○ 未准备'}}</text>
+        </view>
+        <button wx:if="{{item.id === currentUserId && item.id !== hostId && roomStatus === 'waiting' && !isReady(item.id)}}" class="ready-btn" bindtap="toggleReady" size="mini">准备</button>
+        <button wx:if="{{item.id === currentUserId && item.id !== hostId && roomStatus === 'waiting' && isReady(item.id)}}" class="ready-btn cancel" bindtap="toggleReady" size="mini">取消</button>
+      </view>
+    </view>
+  </view>
+  
+  <view wx:if="{{currentUserId === hostId}}" class="host-actions">
+    <button class="action-btn" bindtap="handleResetGame">重置游戏</button>
+    <button class="action-btn danger" bindtap="handleLeaveRoom">解散房间</button>
+  </view>
+  
+  <view wx:if="{{currentUserId !== hostId}}" class="player-actions">
+    <button class="action-btn danger" bindtap="handleLeaveRoom">离开房间</button>
+  </view>
+</view>

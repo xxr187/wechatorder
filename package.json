@@ -1,0 +1,10 @@
+{
+  "name": "drawandguess",
+  "version": "1.0.0",
+  "private": true,
+  "description": "你画我猜 - 微信小程序",
+  "scripts": {
+    "dev": "echo \"使用微信开发者工具打开项目根目录即可开发\"",
+    "build": "echo \"使用微信开发者工具点击'上传'即可打包\""
+  }
+}

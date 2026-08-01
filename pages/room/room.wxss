@@ -1,0 +1,195 @@
+/* pages/room/room.wxss */
+.container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 30rpx;
+}
+
+.room-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.room-info {
+  color: #fff;
+}
+
+.room-id {
+  font-size: 28rpx;
+  opacity: 0.9;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.room-status {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.room-status.waiting {
+  color: #ffd700;
+}
+
+.room-status.playing {
+  color: #00ff00;
+}
+
+.header-actions {
+  display: flex;
+  gap: 15rpx;
+}
+
+.refresh-btn {
+  background: rgba(255, 255, 255, 0.3);
+  color: #fff;
+  border: none;
+  font-size: 26rpx;
+}
+
+.start-btn {
+  background: #fff;
+  color: #667eea;
+  border-radius: 30rpx;
+  padding: 15rpx 30rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  border: none;
+}
+
+.players-section {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.player-hint {
+  font-size: 24rpx;
+  color: #ff9800;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.player-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.player-item:last-child {
+  border-bottom: none;
+}
+
+.player-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.avatar-emoji {
+  font-size: 40rpx;
+}
+
+.player-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.player-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.player-name {
+  font-size: 32rpx;
+  color: #333;
+}
+
+.you-badge {
+  font-size: 24rpx;
+  color: #667eea;
+}
+
+.host-badge {
+  background: #ff6b6b;
+  color: #fff;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 10rpx;
+}
+
+.ready-status {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.ready-status.ready {
+  color: #00ff00;
+}
+
+.ready-btn {
+  background: #667eea;
+  color: #fff;
+  border-radius: 30rpx;
+  padding: 15rpx 30rpx;
+  font-size: 26rpx;
+  border: none;
+}
+
+.ready-btn.cancel {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.host-actions,
+.player-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-btn {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  border: none;
+  background: #667eea;
+  color: #fff;
+}
+
+.action-btn.danger {
+  background: #ff6b6b;
+}

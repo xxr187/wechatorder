@@ -1,0 +1,59 @@
+<!--pages/solo/solo.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">单人模式</text>
+    <text class="progress">{{currentIndex + 1}} / {{totalCount}}</text>
+  </view>
+
+  <view class="canvas-section">
+    <view class="canvas-wrapper">
+      <!-- 使用简单的emoji图形代替实际涂鸦 -->
+      <view class="doodle-display">
+        <text class="doodle-emoji">{{currentDoodle.emoji}}</text>
+      </view>
+    </view>
+    <text class="hint-text">猜猜这是什么？</text>
+  </view>
+
+  <view class="input-section">
+    <input 
+      class="guess-input" 
+      placeholder="请输入你的答案"
+      value="{{guessInput}}"
+      bindinput="onGuessInput"
+      bindconfirm="handleGuess"
+    />
+    <button class="submit-btn" bindtap="handleGuess">确认</button>
+  </view>
+
+  <view class="history-section">
+    <text class="section-title">答题记录</text>
+    <scroll-view class="history-list" scroll-y>
+      <view wx:for="{{history}}" wx:key="index" class="history-item {{item.correct ? 'correct' : 'wrong'}}">
+        <view class="history-left">
+          <text class="history-emoji">{{item.emoji}}</text>
+          <text class="history-word">{{item.word}}</text>
+        </view>
+        <text class="history-result">{{item.correct ? '✓ 正确' : '✗ 错误'}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="action-section">
+    <button class="restart-btn" bindtap="handleRestart">重新开始</button>
+    <button class="back-btn" bindtap="handleBack">返回首页</button>
+  </view>
+
+  <!-- 完成弹窗 -->
+  <view wx:if="{{showCompleteModal}}" class="modal-overlay">
+    <view class="modal-content">
+      <text class="modal-emoji">🎉</text>
+      <text class="modal-title">恭喜完成！</text>
+      <text class="modal-score">正确率: {{correctCount}} / {{totalCount}}</text>
+      <view class="modal-actions">
+        <button class="modal-btn" bindtap="handleRestart">再玩一次</button>
+        <button class="modal-btn secondary" bindtap="handleBack">返回首页</button>
+      </view>
+    </view>
+  </view>
+</view>

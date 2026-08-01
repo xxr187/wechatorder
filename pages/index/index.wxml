@@ -1,0 +1,76 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <view class="logo">🎨</view>
+  <text class="title">你画我猜</text>
+  
+  <view class="user-info" wx:if="{{user}}">
+    <view class="user-avatar">
+      <text>{{userAvatar}}</text>
+    </view>
+    <text class="user-name">{{user.nickname}}</text>
+  </view>
+  
+  <view class="action-buttons">
+    <view class="mode-section">
+      <text class="mode-title">多人模式</text>
+      <button class="main-btn primary" bindtap="handleCreateRoom">创建房间</button>
+      <button class="main-btn secondary" bindtap="showJoinModal">加入房间</button>
+    </view>
+    <view class="mode-divider">
+      <view class="divider-line"></view>
+      <text class="divider-text">或</text>
+      <view class="divider-line"></view>
+    </view>
+    <view class="mode-section">
+      <text class="mode-title">单人模式</text>
+      <button class="main-btn solo-btn" bindtap="handleSoloMode">
+        <text class="btn-icon">🎯</text>
+        <text>开始挑战</text>
+      </button>
+    </view>
+  </view>
+  
+  <view wx:if="{{recentRooms.length > 0}}" class="recent-section">
+    <text class="section-title">最近房间</text>
+    <view wx:for="{{recentRooms}}" wx:key="id" class="room-item" bindtap="joinRoom" data-room-id="{{item.id}}">
+      <view class="room-info">
+        <text class="room-id">房间 {{item.id}}</text>
+        <text class="room-player-count">{{item.users.length}} 人</text>
+      </view>
+      <text class="room-status {{item.status}}">{{item.status === 'waiting' ? '等待中' : '游戏中'}}</text>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{showJoinModal}}" class="modal-overlay" bindtap="hideJoinModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <text class="modal-title">加入房间</text>
+    <input
+      class="room-input"
+      placeholder="请输入房间ID"
+      maxlength="10"
+      bindinput="onRoomIdInput"
+      value="{{roomIdInput}}"
+    />
+    <view class="modal-actions">
+      <button class="modal-btn cancel" bindtap="hideJoinModal">取消</button>
+      <button class="modal-btn confirm" bindtap="handleJoinRoom">确认</button>
+    </view>
+  </view>
+</view>
+
+<!-- 已有房间提示弹窗 -->
+<view wx:if="{{showExistingRoomModal}}" class="modal-overlay" bindtap="hideExistingRoomModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <text class="modal-title">你已在房间中</text>
+    <view class="existing-room-info">
+      <text class="existing-room-id">房间ID: {{existingRoomId}}</text>
+      <text class="existing-room-hint">你想做什么？</text>
+    </view>
+    <view class="modal-actions vertical">
+      <button class="modal-btn confirm" bindtap="handleEnterExistingRoom">进入房间</button>
+      <button class="modal-btn danger" bindtap="handleLeaveExistingRoom">离开房间</button>
+      <button class="modal-btn cancel" bindtap="hideExistingRoomModal">取消</button>
+    </view>
+  </view>
+</view>

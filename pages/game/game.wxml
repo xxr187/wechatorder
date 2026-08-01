@@ -1,0 +1,99 @@
+<!--pages/game/game.wxml-->
+<view class="container">
+  <view class="game-header">
+    <view class="header-left">
+      <text class="round-info">第 {{currentRoundIndex + 1}} / {{totalRounds}} 轮</text>
+      <text class="current-player">{{currentPlayerName}}</text>
+    </view>
+    <view class="header-right">
+      <text class="timer">{{timeLeft}}s</text>
+    </view>
+  </view>
+
+  <view class="hint-bar">
+    <text class="hint-text">{{hintText}}</text>
+  </view>
+
+  <view class="word-hint" wx:if="{{isMyTurn && currentRoundType === 'draw'}}">
+    <text class="hint-label">你需要画:</text>
+    <text class="hint-word">{{originalWord || '???'}}</text>
+  </view>
+
+  <view class="canvas-container">
+    <!-- 画画轮：显示画布 -->
+    <canvas 
+      wx:if="{{currentRoundType === 'draw'}}"
+      canvas-id="drawingCanvas" 
+      class="drawing-canvas"
+      bindtouchstart="touchStart"
+      bindtouchmove="touchMove"
+      bindtouchend="touchEnd"
+      disable-scroll="{{true}}"
+    ></canvas>
+    
+    <!-- 猜词轮：显示图片 -->
+    <image 
+      wx:if="{{currentRoundType === 'guess' && canvasUrl}}" 
+      src="{{canvasUrl}}" 
+      class="guess-image"
+      mode="aspectFit"
+    />
+    
+    <!-- 等待时的遮罩 -->
+    <view class="waiting-overlay" wx:if="{{!isMyTurn}}">
+      <text class="waiting-text">等待中...</text>
+    </view>
+  </view>
+
+  <view class="tool-bar" wx:if="{{isMyTurn && currentRoundType === 'draw'}}">
+    <view class="color-picker">
+      <view 
+        wx:for="{{colors}}" 
+        wx:key="*this" 
+        class="color-btn {{currentColor === item ? 'active' : ''}}"
+        style="background-color: {{item}}"
+        bindtap="handleColorChange"
+        data-color="{{item}}"
+      ></view>
+    </view>
+    
+    <view class="line-width-picker">
+      <view 
+        wx:for="{{lineWidths}}" 
+        wx:key="*this" 
+        class="width-btn"
+        bindtap="handleLineWidthChange"
+        data-width="{{item}}"
+      >
+        <view class="width-preview" style="width: {{item * 2}}rpx; height: {{item * 2}}rpx"></view>
+      </view>
+    </view>
+    
+    <button class="tool-btn" bindtap="clearCanvas" size="mini">清除</button>
+  </view>
+
+  <view class="guess-area" wx:if="{{isMyTurn && currentRoundType === 'guess'}}">
+    <input 
+      class="guess-input" 
+      placeholder="输入你的猜测"
+      value="{{guessInput}}"
+      bindinput="onGuessInput"
+      bindconfirm="submitRound"
+    />
+    <button class="guess-btn" bindtap="submitRound">确认猜测</button>
+  </view>
+
+  <view class="submit-area" wx:if="{{isMyTurn && currentRoundType === 'draw'}}">
+    <button class="submit-btn" bindtap="submitRound">提交画作</button>
+  </view>
+
+  <view class="progress-bar">
+    <view 
+      wx:for="{{rounds}}" 
+      wx:key="index" 
+      class="progress-dot {{index === currentRoundIndex ? 'current' : ''}} {{item.completed ? 'completed' : ''}}"
+    ></view>
+  </view>
+
+  <button class="quit-btn" bindtap="handleQuit">退出游戏</button>
+</view>
